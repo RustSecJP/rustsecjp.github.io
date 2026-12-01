@@ -19,6 +19,7 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta name="color-scheme" content="light dark">
+<script>document.documentElement.className+=" js";</script>
 <script>
 /* 配色: ふだんは OS の設定に合わせる。ボタンで OS と逆にしたときだけ、その選択を覚える */
 (function(){
@@ -71,5 +72,16 @@
   {% endif %}
 </footer>
 <script>document.getElementById("theme").addEventListener("click",function(){window.rsjpToggleTheme()});</script>
+<script>
+/* 記事の一覧: はじめは新しい 5 件だけ見せ、ボタンで残りを開く。スクリプトが動かない場合は最初から全部見える */
+(function(){
+  var b=document.getElementById("show-all");if(!b)return;
+  b.addEventListener("click",function(){
+    var s=document.getElementById("research"),a=s.querySelector(".post.extra a");
+    s.className+=" open";
+    if(a)a.focus({preventScroll:true});
+  });
+})();
+</script>
 </body>
 </html>

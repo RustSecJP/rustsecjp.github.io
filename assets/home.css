@@ -29,6 +29,11 @@ a{color:inherit}
 .meta time{font:400 12px/1 "JetBrains Mono",ui-monospace,monospace;border:1px solid var(--box);padding:4px 6px;color:var(--ink)}
 .meta .pid{font:400 13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--dim)}
 .sum{margin:12px 0 0;color:var(--ink)}
+.all{display:none;margin:26px 0 0}
+.js .all{display:block}
+.js #research:not(.open) .post.extra,.js #research.open .all{display:none}
+.all button{width:100%;padding:14px 16px;background:none;border:1px solid var(--box);color:var(--ink);font:400 14px/1 "JetBrains Mono","Noto Sans JP",ui-monospace,monospace;cursor:pointer}
+.all button:hover,.all button:focus-visible{background:var(--ink);color:var(--bg)}
 .more{margin:22px 0 0;font-size:15px;color:var(--sub)}
 .more a{color:var(--acc)}
 .note{margin:0 0 10px;color:var(--sub);font-size:15px}

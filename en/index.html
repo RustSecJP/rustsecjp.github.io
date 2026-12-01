@@ -10,11 +10,13 @@ description: RustSecJP is a Japanese community for Rust security research and in
 <section id="research" class="sec">
   <h2 class="sh">research</h2>
   {% for p in site.data.posts %}
-  <article class="post">
+  <article class="post{% if forloop.index > 5 %} extra{% endif %}">
     <h3><a href="{{ p.url }}" lang="ja">{{ p.title }}</a></h3>
     <p class="meta"><time datetime="{{ p.date }}">{{ p.date | date: "%Y-%b-%d" | upcase }}</time><span class="kind">{{ p.kind_en }}</span><span class="pid">{{ p.id }}</span></p>
   </article>
   {% endfor %}
+  {% assign rest = site.data.posts.size | minus: 5 %}
+  {% if rest > 0 %}<p class="all"><button type="button" id="show-all">Show all ({{ rest }} more)</button></p>{% endif %}
   <p class="more">Records are written in Japanese. <a href="/incidents/campaigns/">All campaign records</a> · <a href="https://github.com/RustSecJP/incidents/issues">Candidates</a></p>
 </section>
 
