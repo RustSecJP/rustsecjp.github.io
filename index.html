@@ -10,12 +10,14 @@ description: RustSecJP は、日本の Rust セキュリティ研究・情報共
 <section id="research" class="sec">
   <h2 class="sh">research</h2>
   {% for p in site.data.posts %}
-  <article class="post">
+  <article class="post{% if forloop.index > 5 %} extra{% endif %}">
     <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
     <p class="meta"><time datetime="{{ p.date }}">{{ p.date | date: "%Y-%b-%d" | upcase }}</time><span class="kind">{{ p.kind }}</span><span class="pid">{{ p.id }}</span></p>
     {% if p.summary != "" %}<p class="sum">{{ p.summary }}</p>{% endif %}
   </article>
   {% endfor %}
+  {% assign rest = site.data.posts.size | minus: 5 %}
+  {% if rest > 0 %}<p class="all"><button type="button" id="show-all">すべて見る（残り {{ rest }} 件）</button></p>{% endif %}
   <p class="more"><a href="/incidents/campaigns/">キャンペーン記録の一覧</a> · <a href="/incidents/advisories/">助言の日本語版の一覧</a> · <a href="https://github.com/RustSecJP/incidents/issues">記事の候補</a></p>
 </section>
 
